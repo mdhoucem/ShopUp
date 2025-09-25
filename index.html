@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopUP</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #d0d3d7;
+    }
+    .card img {
+      height: 200px;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container py-5">
+    <h1 class="text-center mb-4">ShopUP</h1>
+    <!-- filtre prix -->
+    <div class="mb-4 d-flex justify-content-center">
+      <input type="number" id="prixMax" class="form-control w-25 me-2" placeholder="Prix maximum">
+      <button class="btn btn-primary" onclick="filtrerProduits()">Filtrer</button>
+    </div>
+
+    <!-- liste produits -->
+    <div class="row" id="produits">
+      <div class="col-md-4 mb-4 produit" data-prix="399">
+        <div class="card shadow-sm">
+          <img src="202205200525119516.webp" class="card-img-top" alt="Produit 1">
+          <div class="card-body text-center">
+            <h5 class="card-title">Montre Connectée Huawei Watch Fit</h5>
+            <p class="card-text">Prix : 399 TND</p>
+            <button class="btn btn-success">Ajouter au panier</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4 produit" data-prix="99">
+        <div class="card shadow-sm">
+          <img src="mixeur-plongeant-4en1-zilan-zln8259-300w-noir.jpg" class="card-img-top" alt="Produit 2">
+          <div class="card-body text-center">
+            <h5 class="card-title">Mixeur Plongeant 4en1 Zilan ZLN8259 / 300W / Noir</h5>
+            <p class="card-text">Prix : 99 TND</p>
+            <button class="btn btn-success">Ajouter au panier</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4 produit" data-prix="159">
+        <div class="card shadow-sm">
+          <img src="four-electrique-focus-f35r-35-l-rouge.jpg" class="card-img-top" alt="Produit 3">
+          <div class="card-body text-center">
+            <h5 class="card-title">FOUR ÉLECTRIQUE FOCUS F35R 35 L / ROUGE</h5>
+            <p class="card-text">Prix : 159 TND</p>
+            <button class="btn btn-success">Ajouter au panier</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4 produit" data-prix="529">
+        <div class="card shadow-sm">
+          <img src="imprimante-brother-t420w-3en1-wifi-.jpg" class="card-img-top" alt="Produit 4">
+          <div class="card-body text-center">
+            <h5 class="card-title">Imprimante Brother T420W / 3en1/ WIFI</h5>
+            <p class="card-text">Prix : 529 TND</p>
+            <button class="btn btn-success">Ajouter au panier</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4 produit" data-prix="45">
+        <div class="card shadow-sm">
+          <img src="console-de-jeu-portable-avec-2x-cassettes.jpg" class="card-img-top "  alt="Produit 5">
+          <div class="card-body text-center">
+            <h5 class="card-title">Console de jeu portable avec 2x cassettes</h5>
+            <p class="card-text">Prix : 45 TND</p>
+            <button class="btn btn-success">Ajouter au panier</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script filtre -->
+  <script>
+    function filtrerProduits() {
+      const prixMax = parseInt(document.getElementById("prixMax").value);
+      const produits = document.querySelectorAll(".produit");
+
+      produits.forEach(produit => {
+        const prix = parseInt(produit.getAttribute("data-prix"));
+        if (isNaN(prixMax) || prix <= prixMax) {
+          produit.style.display = ""; 
+        } else {
+          produit.style.display = "none"; 
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
